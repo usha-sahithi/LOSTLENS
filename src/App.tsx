@@ -84,8 +84,14 @@ function AnimatedRoutes() {
           <Route path="/signin" element={<PageShell><SignIn /></PageShell>} />
           <Route path="/register" element={<PageShell><Register /></PageShell>} />
           <Route path="/forgot-password" element={<PageShell><ForgotPassword /></PageShell>} />
-          <Route path="/dashboard" element={<Protected><DashboardLayout /></Protected>} />
-          <Route path="/dashboard" >
+          <Route
+            path="/dashboard"
+            element={
+              <Protected>
+                <DashboardLayout />
+              </Protected>
+            }
+          >
             <Route index element={<DashboardOverview />} />
             <Route path="report-lost" element={<ReportLost />} />
             <Route path="report-found" element={<ReportFound />} />
@@ -97,6 +103,22 @@ function AnimatedRoutes() {
             <Route path="profile" element={<ProfilePage />} />
             <Route path="admin" element={<AdminDashboard />} />
           </Route>
+          <Route
+            path="*"
+            element={
+              <PageShell>
+                <div className="mx-auto max-w-md px-4 py-24 text-center">
+                  <p className="text-6xl font-extrabold text-soft">404</p>
+                  <h1 className="mt-4 text-2xl font-extrabold text-navy">Page not found</h1>
+                  <p className="mt-2 text-sm text-ink/70">The page you're looking for doesn't exist or has moved.</p>
+                  <div className="mt-6 flex justify-center gap-3">
+                    <a href="/" className="btn-primary">Go Home</a>
+                    <a href="/explore" className="btn-secondary">Explore Items</a>
+                  </div>
+                </div>
+              </PageShell>
+            }
+          />
         </Routes>
       </motion.div>
     </AnimatePresence>
